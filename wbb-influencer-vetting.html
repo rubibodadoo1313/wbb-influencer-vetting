@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Beyond Borders Influencer Vetting</title>
+<style>
+/* ============================================================
+   BRAND TOKENS  —  EDIT THESE TO MATCH YOUR EXACT WBB HEX CODES
+   ============================================================ */
+:root{
+  --brand-ink:   #2A1505;  /* dark roast brown — headings / dark band */
+  --brand-700:   #7C2D12;  /* deep rust                             */
+  --brand-500:   #C2410C;  /* primary dark orange (buttons, links)  */
+  --brand-300:   #FDBA74;  /* light orange                          */
+  --accent:      #EA580C;  /* vivid orange accent (CTAs / highlights)*/
+  --accent-2:    #D97706;  /* amber secondary                       */
+
+  /* neutrals / surface */
+  --bg:          #F5F6FB;
+  --surface:     #FFFFFF;
+  --surface-2:   #FBFCFF;
+  --border:      #E4E7F2;
+  --text:        #1B2138;
+  --muted:       #6B7290;
+  --good:        #1B9E5A;
+  --warn:        #C9791A;
+
+  --radius:      14px;
+  --radius-sm:   9px;
+  --shadow:      0 1px 2px rgba(20,25,58,.05), 0 8px 26px rgba(20,25,58,.07);
+  --shadow-sm:   0 1px 2px rgba(20,25,58,.06);
+  --font:        "Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+
+/* ---- header band ---- */
+.topband{
+  background:linear-gradient(135deg,var(--brand-ink),var(--brand-700));
+  color:#fff;padding:34px 0 64px;
+}
+.topband .wrap{padding-bottom:0}
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand-300);margin:0 0 6px;
+}
+.topband h1{font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.topband p{margin:0;color:#C4CBEF;max-width:620px;font-size:15px}
+
+/* lift the main card up over the band */
+.board{margin-top:-40px}
+
+/* ---- cards / sections ---- */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px;margin-bottom:18px;
+}
+.card.tight{padding:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row > *{flex:1;min-width:150px}
+
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
+input,select,textarea{
+  width:100%;font:inherit;font-size:14.5px;color:var(--text);
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 12px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--brand-500);box-shadow:0 0 0 3px rgba(194,65,12,.16);
+}
+textarea{resize:vertical;min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.field{margin-bottom:14px}
+
+/* ---- buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:inherit;font-weight:600;font-size:14px;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:var(--radius-sm);padding:9px 15px;transition:.15s;
+}
+.btn:hover{border-color:var(--brand-300);background:var(--surface-2)}
+.btn.primary{background:var(--brand-500);border-color:var(--brand-500);color:#fff}
+.btn.primary:hover{background:#9A3412;border-color:#9A3412}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{filter:brightness(.96)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--brand-500);padding:9px 10px}
+.btn.ghost:hover{background:rgba(194,65,12,.10)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---- brand bar ---- */
+.brandbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.brandbar .grow{flex:1;min-width:180px}
+
+/* ---- tabs ---- */
+.tabs{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px;margin-bottom:18px}
+.tab{border:none;background:transparent;font:inherit;font-weight:600;font-size:13.5px;color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer}
+.tab.active{background:var(--brand-500);color:#fff}
+
+/* segmented (package) */
+.seg{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:6px}
+.seg button{flex:1;border:none;background:var(--surface);font:inherit;font-weight:600;font-size:13.5px;color:var(--muted);padding:11px 8px;cursor:pointer;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.seg button .sub{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.seg button.active{background:rgba(194,65,12,.10);color:var(--brand-500)}
+.seg button.active .sub{color:var(--brand-500)}
+
+/* ---- result cards ---- */
+.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.result{
+  border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;
+  background:var(--surface-2);cursor:pointer;transition:.15s;position:relative;
+}
+.result:hover{border-color:var(--brand-300)}
+.result.selected{border-color:var(--brand-500);box-shadow:0 0 0 3px rgba(194,65,12,.14)}
+.result h3{margin:0 0 2px;font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.result .pkg{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:12px}
+.bignum{font-size:28px;font-weight:800;color:var(--brand-ink);letter-spacing:-.02em}
+.metric{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.metric span:first-child{color:var(--muted)}
+.metric b{font-weight:700}
+.foot{margin-top:12px;font-size:11.5px;color:var(--brand-500);font-weight:600}
+.foot.disabled{color:var(--muted)}
+
+/* ---- outreach ---- */
+.msgbox textarea{min-height:200px;font-family:var(--font);font-size:14px;line-height:1.55}
+
+/* ---- collapsible ---- */
+details{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;background:var(--surface)}
+details summary{cursor:pointer;font-weight:600;font-size:14px;padding:13px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--brand-500);font-weight:700;font-size:18px}
+details[open] summary::after{content:"\2013"}
+details .body{padding:0 16px 16px}
+
+/* ---- tables ---- */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+
+.note{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;margin-top:4px}
+.sectiontitle{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.varlist code{background:rgba(194,65,12,.10);color:var(--brand-700);border-radius:5px;padding:2px 6px;font-size:12px;margin:0 3px 4px 0;display:inline-block}
+
+/* ---- modal ---- */
+.overlay{position:fixed;inset:0;background:rgba(20,25,58,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.overlay.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius);max-width:460px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(20,25,58,.3)}
+.modal h2{margin:0 0 16px;font-size:19px}
+
+/* ---- toast ---- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--brand-ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:640px){
+  .results{grid-template-columns:1fr}
+  .topband h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="topband">
+  <div class="wrap">
+    <p class="eyebrow">Work Beyond Borders</p>
+    <h1>Influencer Vetting</h1>
+    <p>Vet creators, calculate fair rates, and generate ready-to-send outreach for your campaigns.</p>
+  </div>
+</header>
+
+<main class="wrap board">
+
+  <!-- BRAND SELECTOR -->
+  <section class="card tight">
+    <div class="brandbar">
+      <div class="grow">
+        <label for="brandSelect">Brand</label>
+        <select id="brandSelect"></select>
+      </div>
+      <button class="btn sm" id="newBrandBtn">+ New</button>
+      <button class="btn sm" id="editBrandBtn">Edit</button>
+      <button class="btn sm" id="deleteBrandBtn">Delete</button>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="single">Single creator</button>
+    <button class="tab" data-tab="bulk">Bulk paste</button>
+  </div>
+
+  <!-- ============ SINGLE ============ -->
+  <div id="tab-single">
+    <section class="card">
+      <div class="row">
+        <div class="field">
+          <label for="handle">Creator handle</label>
+          <input id="handle" placeholder="@creator">
+        </div>
+        <div class="field">
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option>TikTok</option><option>Instagram</option><option>YouTube</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="followers">Followers</label>
+          <input id="followers" type="number" min="0" placeholder="e.g. 85000">
+        </div>
+        <div class="field">
+          <label for="avgViews">Average views</label>
+          <input id="avgViews" type="number" min="0" placeholder="optional">
+        </div>
+        <div class="field">
+          <label for="er">Engagement rate (%)</label>
+          <input id="er" type="number" min="0" step="0.1" placeholder="e.g. 4.2">
+        </div>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Lifestyle</option><option>Beauty/Fashion</option><option>Health/Fitness</option>
+          <option>Food/Beverage</option><option>Tech/Digital</option><option>Jewelry/Luxury</option>
+          <option>Finance/Business</option>
+        </select>
+      </div>
+
+      <label>Package</label>
+      <div class="seg" id="pkgSeg">
+        <button data-pkg="single" class="active">Single video<span class="sub">1 video</span></button>
+        <button data-pkg="ambassador">Ambassador<span class="sub">4 videos / month</span></button>
+      </div>
+
+      <div class="results" id="results">
+        <!-- single -->
+        <div class="result selected" data-pkg="single" id="cardSingle">
+          <h3>Single video</h3>
+          <div class="pkg">1 video</div>
+          <div>Suggested offer</div>
+          <div class="bignum" id="sSuggested">—</div>
+          <div class="metric"><span>Range</span><b id="sRange">—</b></div>
+          <div class="metric"><span>Max ceiling</span><b id="sCeiling">—</b></div>
+          <div class="foot" id="sFoot">Click to use for message</div>
+        </div>
+        <!-- ambassador -->
+        <div class="result" data-pkg="ambassador" id="cardAmb">
+          <h3>Ambassador</h3>
+          <div class="pkg">4 videos / month</div>
+          <div>Suggested offer</div>
+          <div class="bignum" id="aSuggested">—</div>
+          <div class="metric"><span>Range</span><b id="aRange">—</b></div>
+          <div class="metric"><span>Per video</span><b id="aPer">—</b></div>
+          <div class="metric"><span>vs 4× single</span><b id="aVs">—</b></div>
+          <div class="foot disabled" id="aFoot">Click to use for message</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTREACH -->
+    <section class="card msgbox">
+      <p class="sectiontitle">Outreach message</p>
+      <textarea id="outreach" spellcheck="false"></textarea>
+      <div class="btnbar" style="margin-top:12px">
+        <button class="btn primary" id="copyMsg">Copy message</button>
+        <button class="btn" id="copyEmail">Copy as email</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ BULK ============ -->
+  <div id="tab-bulk" style="display:none">
+    <section class="card">
+      <div class="note" style="margin-bottom:12px">
+        Paste rows below — one creator per line, comma or tab separated. Format:<br>
+        <code style="font-size:12px">Creator, Followers, Platform, Avg Views, ER%, Category, Package, Email</code><br>
+        Package = <code>single</code>, <code>ambassador</code>, or <code>both</code> (default: <code>both</code>) · Email is optional
+      </div>
+      <textarea id="bulkInput" placeholder="@creator, 85000, TikTok, 40000, 4.2, Beauty/Fashion, both, creator@email.com"></textarea>
+      <div class="btnbar" style="margin-top:12px">
+        <button class="btn primary" id="bulkRun">Calculate fees &amp; messages</button>
+        <button class="btn" id="bulkCopy">Copy results (TSV)</button>
+        <button class="btn ghost" id="bulkClear">Clear</button>
+      </div>
+    </section>
+    <section class="card" id="bulkResultCard" style="display:none">
+      <div class="tablewrap">
+        <table id="bulkTable"></table>
+      </div>
+    </section>
+  </div>
+
+  <!-- RATE TABLES -->
+  <details>
+    <summary>View single-video rates table</summary>
+    <div class="body tablewrap"><table id="singleRates"></table>
+      <p class="note">Baseline rates shown for the <b>Lifestyle</b> category at benchmark engagement. Category, engagement, and views adjust the final figure.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>View ambassador package rates table</summary>
+    <div class="body tablewrap"><table id="ambRates"></table></div>
+  </details>
+
+  <p class="note" style="margin-bottom:18px">
+    Ambassador package = 4 videos per month (1 video per week). Tiers above 500K–1M are extrapolated estimates and need team review.
+  </p>
+
+  <!-- TEMPLATE EDITOR -->
+  <details>
+    <summary>Edit message template</summary>
+    <div class="body">
+      <p class="varlist" style="font-size:12.5px;color:var(--muted)">
+        Available variables:
+        <code>{creator}</code><code>{brand}</code><code>{brandDescription}</code><code>{offer}</code>
+        <code>{platform}</code><code>{videoCount}</code><code>{videoLabel}</code><code>{usage}</code>
+        <code>{senderName}</code><code>{senderRole}</code>
+      </p>
+      <textarea id="tplEditor" style="min-height:220px"></textarea>
+      <div class="btnbar" style="margin-top:12px">
+        <button class="btn primary" id="saveTpl">Save template</button>
+        <button class="btn ghost" id="resetTpl">Reset to default</button>
+      </div>
+    </div>
+  </details>
+
+</main>
+
+<!-- BRAND MODAL -->
+<div class="overlay" id="brandOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">New brand</h2>
+    <div class="field"><label>Brand name</label><input id="mName" placeholder="Work Beyond Borders"></div>
+    <div class="field"><label>Brand description (1–2 sentences)</label><textarea id="mDesc" style="min-height:70px;font-family:var(--font)"></textarea></div>
+    <div class="field"><label>Sender name</label><input id="mSender" placeholder="Your name"></div>
+    <div class="field"><label>Sender role / company</label><input id="mRole" placeholder="Influencer Marketing, Work Beyond Borders"></div>
+    <div class="field"><label>Usage rights duration</label><input id="mUsage" placeholder="3 months"></div>
+    <div class="btnbar" style="justify-content:flex-end">
+      <button class="btn ghost" id="cancelBrand">Cancel</button>
+      <button class="btn primary" id="saveBrand">Save brand</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+/* ============================================================
+   FEE MODEL CONFIG  —  EDIT THESE NUMBERS TO MATCH YOUR RATES
+   ============================================================ */
+const CURRENCY = "USD";          // change to "PHP" etc. if needed
+const LOCALE   = "en-US";
+
+// Follower tiers (upper bound exclusive). label used in rate tables.
+const TIERS = [
+  {key:"nano",     label:"1K – 10K",   max:10000},
+  {key:"micro",    label:"10K – 50K",  max:50000},
+  {key:"mid",      label:"50K – 100K", max:100000},
+  {key:"midlarge", label:"100K – 250K",max:250000},
+  {key:"large",    label:"250K – 500K",max:500000},
+  {key:"mega",     label:"500K – 1M",  max:1000000},
+  {key:"celebrity",label:"1M +",       max:Infinity},
+];
+
+// Single-video BASE rate (USD) per platform per tier (Lifestyle baseline).
+const RATES = {
+  TikTok:    {nano:75,  micro:200, mid:500, midlarge:1000, large:2000, mega:4000, celebrity:8000},
+  Instagram: {nano:100, micro:250, mid:600, midlarge:1200, large:2500, mega:5000, celebrity:10000},
+  YouTube:   {nano:150, micro:400, mid:900, midlarge:2000, large:4000, mega:8000, celebrity:16000},
+};
+
+const CATEGORY_MULT = {
+  "Lifestyle":1.00, "Beauty/Fashion":1.15, "Health/Fitness":1.10, "Food/Beverage":1.00,
+  "Tech/Digital":1.25, "Jewelry/Luxury":1.40, "Finance/Business":1.35,
+};
+
+// Engagement benchmarks (%) and view/follower benchmarks per platform.
+const ER_BENCH   = {TikTok:5.0, Instagram:2.0, YouTube:3.0};
+const VIEW_BENCH = {TikTok:0.30, Instagram:0.15, YouTube:0.20};
+
+const AMBASSADOR_VIDEOS = 4;     // videos per month
+const BUNDLE_DISCOUNT   = 0.85;  // ambassador = 4 × single × this (15% bulk discount)
+const RANGE_LOW = 0.80, RANGE_HIGH = 1.20, CEILING = 1.50;
+
+/* ============================================================
+   STORAGE (works deployed; falls back to memory in preview)
+   ============================================================ */
+const store = (() => {
+  let mem = {};
+  let ok = false;
+  try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); ok = true; } catch(e){ ok = false; }
+  return {
+    get:k => { try { return ok ? localStorage.getItem(k) : (mem[k] ?? null); } catch(e){ return mem[k] ?? null; } },
+    set:(k,v) => { try { ok ? localStorage.setItem(k,v) : (mem[k]=v); } catch(e){ mem[k]=v; } },
+  };
+})();
+
+/* ============================================================
+   DEFAULT BRAND + TEMPLATE
+   ============================================================ */
+const DEFAULT_TEMPLATE =
+`Hi {creator},
+
+I'm {senderName} from {brand} — {brandDescription}
+
+We've been following your {platform} content and think your audience is a strong fit for an upcoming campaign. We'd love to collaborate with you on {videoCount} ({videoLabel}).
+
+For this, we're offering {offer}, which includes {usage} of usage rights. We're flexible and happy to find an arrangement that works for both sides.
+
+Would you be open to a quick chat about it? I can share the full brief and answer any questions.
+
+Best,
+{senderName}
+{senderRole}`;
+
+const DEFAULT_BRANDS = [{
+  name:"Work Beyond Borders",
+  desc:"a digital and influencer marketing agency helping brands grow through authentic creator partnerships.",
+  sender:"",
+  role:"Influencer Marketing, Work Beyond Borders",
+  usage:"3 months",
+}];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let brands = loadBrands();
+let activeBrand = 0;
+let selectedPkg = "single";   // which result is used in the message
+let lastCalc = null;
+let editingBrandIndex = null;
+
+function loadBrands(){
+  try { const raw = store.get("wbb_brands"); if(raw){ const b = JSON.parse(raw); if(Array.isArray(b) && b.length) return b; } } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_BRANDS));
+}
+function saveBrands(){ store.set("wbb_brands", JSON.stringify(brands)); }
+function getTemplate(){ return store.get("wbb_template") || DEFAULT_TEMPLATE; }
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const fmt = n => new Intl.NumberFormat(LOCALE,{style:"currency",currency:CURRENCY,maximumFractionDigits:0}).format(Math.round(n));
+const roundTo = (n,step) => Math.round(n/step)*step;
+const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+
+function tierOf(followers){
+  for(const t of TIERS){ if(followers < t.max) return t.key; }
+  return "celebrity";
+}
+
+function engagementFactor(platform, er){
+  if(!er || er<=0) return 1;
+  const b = ER_BENCH[platform] || 3;
+  return clamp(0.70 + 0.30*(er/b), 0.70, 1.40);
+}
+function viewsFactor(platform, followers, views){
+  if(!views || !followers) return 1;
+  const ratio = views/followers;
+  const b = VIEW_BENCH[platform] || 0.2;
+  return clamp(0.85 + 0.25*(ratio/b - 1), 0.85, 1.30);
+}
+
+function calc(input){
+  const {platform, followers, avgViews, er, category} = input;
+  if(!followers || followers<=0) return null;
+  const tier = tierOf(followers);
+  const base = (RATES[platform]?.[tier] ?? 0)
+             * (CATEGORY_MULT[category] ?? 1)
+             * engagementFactor(platform, er)
+             * viewsFactor(platform, followers, avgViews);
+
+  const sSug = roundTo(base, base>=1000?50:5);
+  const single = { suggested:sSug, low:roundTo(sSug*RANGE_LOW,5), high:roundTo(sSug*RANGE_HIGH,5), ceiling:roundTo(sSug*CEILING,5) };
+
+  const aBase = sSug * AMBASSADOR_VIDEOS * BUNDLE_DISCOUNT;
+  const aSug = roundTo(aBase, aBase>=1000?50:5);
+  const fourSingle = sSug * AMBASSADOR_VIDEOS;
+  const savePct = fourSingle ? Math.round((1 - aSug/fourSingle)*100) : 0;
+  const amb = {
+    suggested:aSug, low:roundTo(aSug*RANGE_LOW,50), high:roundTo(aSug*RANGE_HIGH,50),
+    ceiling:roundTo(aSug*CEILING,50), perVideo:roundTo(aSug/AMBASSADOR_VIDEOS,5), savePct
+  };
+  return {tier, single, amb};
+}
+
+/* ============================================================
+   MESSAGE BUILDER
+   ============================================================ */
+function buildMessage(){
+  if(!lastCalc){ return ""; }
+  const b = brands[activeBrand];
+  const handle = $("handle").value.trim() || "there";
+  const platform = $("platform").value;
+  const isAmb = selectedPkg === "ambassador";
+  const offer = isAmb ? fmt(lastCalc.amb.suggested) : fmt(lastCalc.single.suggested);
+  const videoCount = isAmb ? AMBASSADOR_VIDEOS + " videos" : "1 video";
+  const videoLabel = isAmb ? AMBASSADOR_VIDEOS + " videos / month" : "single video";
+
+  return getTemplate()
+    .replaceAll("{creator}", handle)
+    .replaceAll("{brand}", b.name)
+    .replaceAll("{brandDescription}", b.desc)
+    .replaceAll("{offer}", offer)
+    .replaceAll("{platform}", platform)
+    .replaceAll("{videoCount}", videoCount)
+    .replaceAll("{videoLabel}", videoLabel)
+    .replaceAll("{usage}", b.usage)
+    .replaceAll("{senderName}", b.sender || "[your name]")
+    .replaceAll("{senderRole}", b.role);
+}
+
+function recalc(){
+  const input = {
+    platform: $("platform").value,
+    followers: parseFloat($("followers").value)||0,
+    avgViews: parseFloat($("avgViews").value)||0,
+    er: parseFloat($("er").value)||0,
+    category: $("category").value,
+  };
+  lastCalc = calc(input);
+
+  if(!lastCalc){
+    ["sSuggested","sRange","sCeiling","aSuggested","aRange","aPer","aVs"].forEach(id=>$(id).textContent="—");
+    $("outreach").value = "";
+    return;
+  }
+  const s = lastCalc.single, a = lastCalc.amb;
+  $("sSuggested").textContent = fmt(s.suggested);
+  $("sRange").textContent = fmt(s.low)+" – "+fmt(s.high);
+  $("sCeiling").textContent = fmt(s.ceiling);
+  $("aSuggested").textContent = fmt(a.suggested);
+  $("aRange").textContent = fmt(a.low)+" – "+fmt(a.high);
+  $("aPer").textContent = fmt(a.perVideo);
+  $("aVs").textContent = (a.savePct>=0?"−":"+") + Math.abs(a.savePct) + "%";
+
+  $("outreach").value = buildMessage();
+}
+
+/* ============================================================
+   RESULT CARD SELECTION
+   ============================================================ */
+function selectPkg(pkg){
+  selectedPkg = pkg;
+  $("cardSingle").classList.toggle("selected", pkg==="single");
+  $("cardAmb").classList.toggle("selected", pkg==="ambassador");
+  $("sFoot").classList.toggle("disabled", pkg!=="single");
+  $("aFoot").classList.toggle("disabled", pkg!=="ambassador");
+  $("sFoot").textContent = pkg==="single" ? "Used in message ↑" : "Click to use for message";
+  $("aFoot").textContent = pkg==="ambassador" ? "Used in message ↑" : "Click to use for message";
+  // sync the segmented control
+  document.querySelectorAll("#pkgSeg button").forEach(btn=>btn.classList.toggle("active", btn.dataset.pkg===pkg));
+  $("outreach").value = buildMessage();
+}
+
+/* ============================================================
+   BULK
+   ============================================================ */
+function parseLine(line){
+  const parts = line.split(line.includes("\t") ? "\t" : ",").map(s=>s.trim());
+  const platformMap = {tiktok:"TikTok", instagram:"Instagram", ig:"Instagram", youtube:"YouTube", yt:"YouTube"};
+  const p = platformMap[(parts[2]||"").toLowerCase()] || parts[2] || "TikTok";
+  return {
+    creator: parts[0]||"",
+    followers: parseFloat(parts[1])||0,
+    platform: p,
+    avgViews: parseFloat(parts[3])||0,
+    er: parseFloat(parts[4])||0,
+    category: parts[5]||"Lifestyle",
+    package: (parts[6]||"both").toLowerCase(),
+    email: parts[7]||"",
+  };
+}
+
+let bulkRows = [];
+function runBulk(){
+  const lines = $("bulkInput").value.split("\n").map(l=>l.trim()).filter(Boolean);
+  bulkRows = [];
+  for(const line of lines){
+    const row = parseLine(line);
+    if(!row.creator || !row.followers) continue;
+    const r = calc(row);
+    if(!r) continue;
+    bulkRows.push({row, r});
+  }
+  renderBulk();
+}
+
+function bulkMessage(row, r){
+  const b = brands[activeBrand];
+  const isAmb = row.package === "ambassador";
+  const offer = isAmb ? fmt(r.amb.suggested) : fmt(r.single.suggested);
+  const videoCount = isAmb ? AMBASSADOR_VIDEOS+" videos" : "1 video";
+  const videoLabel = isAmb ? AMBASSADOR_VIDEOS+" videos / month" : "single video";
+  return getTemplate()
+    .replaceAll("{creator}", row.creator).replaceAll("{brand}", b.name)
+    .replaceAll("{brandDescription}", b.desc).replaceAll("{offer}", offer)
+    .replaceAll("{platform}", row.platform).replaceAll("{videoCount}", videoCount)
+    .replaceAll("{videoLabel}", videoLabel).replaceAll("{usage}", b.usage)
+    .replaceAll("{senderName}", b.sender||"[your name]").replaceAll("{senderRole}", b.role)
+    .replace(/\n/g," ");
+}
+
+function renderBulk(){
+  const t = $("bulkTable");
+  if(!bulkRows.length){ $("bulkResultCard").style.display="none"; return; }
+  $("bulkResultCard").style.display="block";
+  let h = "<thead><tr><th>Creator</th><th>Platform</th><th class='num'>Single</th><th class='num'>Ambassador</th><th>Category</th></tr></thead><tbody>";
+  for(const {row,r} of bulkRows){
+    const single = (row.package==="ambassador") ? "—" : fmt(r.single.suggested);
+    const amb = (row.package==="single") ? "—" : fmt(r.amb.suggested);
+    h += `<tr><td>${esc(row.creator)}</td><td>${esc(row.platform)}</td><td class='num'>${single}</td><td class='num'>${amb}</td><td>${esc(row.category)}</td></tr>`;
+  }
+  h += "</tbody>";
+  t.innerHTML = h;
+}
+
+function bulkTSV(){
+  let out = ["Creator\tFollowers\tPlatform\tCategory\tPackage\tSingle\tAmbassador\tEmail\tMessage"];
+  for(const {row,r} of bulkRows){
+    const single = (row.package==="ambassador") ? "" : r.single.suggested;
+    const amb = (row.package==="single") ? "" : r.amb.suggested;
+    out.push([row.creator,row.followers,row.platform,row.category,row.package,single,amb,row.email,bulkMessage(row,r)].join("\t"));
+  }
+  return out.join("\n");
+}
+
+const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ============================================================
+   RATE TABLES (rendered from config)
+   ============================================================ */
+function renderRateTables(){
+  const platforms = Object.keys(RATES);
+  let h = "<thead><tr><th>Tier</th>" + platforms.map(p=>`<th class='num'>${p}</th>`).join("") + "</tr></thead><tbody>";
+  for(const t of TIERS){
+    h += `<tr><td>${t.label}</td>` + platforms.map(p=>`<td class='num'>${fmt(RATES[p][t.key])}</td>`).join("") + "</tr>";
+  }
+  $("singleRates").innerHTML = h + "</tbody>";
+
+  let h2 = "<thead><tr><th>Tier</th>" + platforms.map(p=>`<th class='num'>${p}</th>`).join("") + "<th class='num'>Per video</th></tr></thead><tbody>";
+  for(const t of TIERS){
+    const cells = platforms.map(p=>{
+      const amb = roundTo(RATES[p][t.key]*AMBASSADOR_VIDEOS*BUNDLE_DISCOUNT, 50);
+      return `<td class='num'>${fmt(amb)}</td>`;
+    }).join("");
+    const perVid = roundTo(RATES["Instagram"][t.key]*BUNDLE_DISCOUNT,5);
+    h2 += `<tr><td>${t.label}</td>${cells}<td class='num'>≈ ${fmt(perVid)}</td></tr>`;
+  }
+  $("ambRates").innerHTML = h2 + "</tbody>";
+}
+
+/* ============================================================
+   BRAND UI
+   ============================================================ */
+function renderBrandSelect(){
+  const sel = $("brandSelect");
+  sel.innerHTML = brands.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join("");
+  sel.value = activeBrand;
+}
+function openBrandModal(index){
+  editingBrandIndex = index;
+  $("modalTitle").textContent = index===null ? "New brand" : "Edit brand";
+  const b = index===null ? {name:"",desc:"",sender:"",role:"",usage:""} : brands[index];
+  $("mName").value=b.name; $("mDesc").value=b.desc; $("mSender").value=b.sender; $("mRole").value=b.role; $("mUsage").value=b.usage;
+  $("brandOverlay").classList.add("show");
+}
+function closeBrandModal(){ $("brandOverlay").classList.remove("show"); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer;
+function toast(msg){
+  const el=$("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),1600);
+}
+async function copy(text,label){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(label||"Copied to clipboard");
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+// live recalc
+["handle","platform","followers","avgViews","er","category"].forEach(id=>{
+  $(id).addEventListener("input", recalc);
+  $(id).addEventListener("change", recalc);
+});
+
+// tabs
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    const which = tab.dataset.tab;
+    $("tab-single").style.display = which==="single"?"block":"none";
+    $("tab-bulk").style.display   = which==="bulk"?"block":"none";
+  });
+});
+
+// package segmented + result cards
+document.querySelectorAll("#pkgSeg button").forEach(b=>b.addEventListener("click",()=>selectPkg(b.dataset.pkg)));
+$("cardSingle").addEventListener("click",()=>selectPkg("single"));
+$("cardAmb").addEventListener("click",()=>selectPkg("ambassador"));
+
+// copy outreach
+$("copyMsg").addEventListener("click",()=>copy($("outreach").value,"Message copied"));
+$("copyEmail").addEventListener("click",()=>{
+  const handle=$("handle").value.trim()||"creator";
+  const subject = `Collaboration with ${brands[activeBrand].name}`;
+  copy(`Subject: ${subject}\n\n${$("outreach").value}`,"Email copied");
+});
+
+// bulk
+$("bulkRun").addEventListener("click",runBulk);
+$("bulkCopy").addEventListener("click",()=>{ if(!bulkRows.length){toast("Nothing to copy yet");return;} copy(bulkTSV(),"Results copied (TSV)"); });
+$("bulkClear").addEventListener("click",()=>{ $("bulkInput").value=""; bulkRows=[]; renderBulk(); });
+
+// template editor
+$("tplEditor").value = getTemplate();
+$("saveTpl").addEventListener("click",()=>{ store.set("wbb_template",$("tplEditor").value); recalc(); toast("Template saved"); });
+$("resetTpl").addEventListener("click",()=>{ store.set("wbb_template",DEFAULT_TEMPLATE); $("tplEditor").value=DEFAULT_TEMPLATE; recalc(); toast("Template reset"); });
+
+// brand select
+$("brandSelect").addEventListener("change",e=>{ activeBrand=parseInt(e.target.value,10)||0; recalc(); });
+$("newBrandBtn").addEventListener("click",()=>openBrandModal(null));
+$("editBrandBtn").addEventListener("click",()=>openBrandModal(activeBrand));
+$("deleteBrandBtn").addEventListener("click",()=>{
+  if(brands.length<=1){ toast("Keep at least one brand"); return; }
+  if(!confirm(`Delete "${brands[activeBrand].name}"?`)) return;
+  brands.splice(activeBrand,1); activeBrand=0; saveBrands(); renderBrandSelect(); recalc();
+});
+$("cancelBrand").addEventListener("click",closeBrandModal);
+$("brandOverlay").addEventListener("click",e=>{ if(e.target===$("brandOverlay")) closeBrandModal(); });
+$("saveBrand").addEventListener("click",()=>{
+  const b={ name:$("mName").value.trim()||"Untitled brand", desc:$("mDesc").value.trim(),
+            sender:$("mSender").value.trim(), role:$("mRole").value.trim(), usage:$("mUsage").value.trim() };
+  if(editingBrandIndex===null){ brands.push(b); activeBrand=brands.length-1; }
+  else { brands[editingBrandIndex]=b; }
+  saveBrands(); renderBrandSelect(); closeBrandModal(); recalc(); toast("Brand saved");
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderBrandSelect();
+renderRateTables();
+selectPkg("single");
+recalc();
+</script>
+</body>
+</html>
